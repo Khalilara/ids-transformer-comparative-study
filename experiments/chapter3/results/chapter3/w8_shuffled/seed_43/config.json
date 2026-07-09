@@ -1,0 +1,15 @@
+{
+  "train": "..\\..\\Contenue Memoire\\Datasets\\NSL_KDD_Train_with_headers.csv",
+  "test": "..\\..\\Contenue Memoire\\Datasets\\NSL_KDD_Test_with_headers.csv",
+  "output": "results\\chapter3",
+  "variant": "w8_shuffled",
+  "seed": 43,
+  "epochs": 20,
+  "steps_per_epoch": 128,
+  "batch_size": 128,
+  "patience": 5,
+  "max_train": null,
+  "max_test": null,
+  "window_size": 8,
+  "ordered": false
+}

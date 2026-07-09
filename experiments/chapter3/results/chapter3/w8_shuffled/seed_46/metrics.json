@@ -1,0 +1,20 @@
+{
+  "variant": "w8_shuffled",
+  "seed": 46,
+  "window_size": 8,
+  "ordered_context": false,
+  "accuracy_balanced": 0.8053299098726033,
+  "f1": 0.7869380451800492,
+  "recall_tpr": 0.6854204005298838,
+  "specificity_tnr": 0.9252394192153228,
+  "false_alarm_rate": 0.07476058078467716,
+  "TP": 8796,
+  "FP": 726,
+  "TN": 8985,
+  "FN": 4037,
+  "training_time_seconds": 255.9659017000231,
+  "final_epoch": 19,
+  "model_parameters": 180545,
+  "tensorflow_version": "2.21.0",
+  "tensorflow_gpus": []
+}

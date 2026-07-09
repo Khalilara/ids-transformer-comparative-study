@@ -1,0 +1,23 @@
+{
+  "train": "..\\Datasets\\NSL_KDD_Train_with_headers.csv",
+  "test": "..\\Datasets\\NSL_KDD_Test_with_headers.csv",
+  "output": "results\\chapter2",
+  "seed": 44,
+  "epochs": 20,
+  "batch_size": 256,
+  "num_workers": 0,
+  "sae_dim": 35,
+  "sae_epochs": 10,
+  "use_sae": true,
+  "use_sampling": true,
+  "use_focal": true,
+  "max_train": null,
+  "device": "cuda",
+  "model": {
+    "d_model": 128,
+    "num_layers": 2,
+    "num_heads": 4,
+    "dropout": 0.1,
+    "lr": 0.001
+  }
+}

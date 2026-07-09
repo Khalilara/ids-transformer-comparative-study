@@ -1,0 +1,18 @@
+{
+  "accuracy": 0.8053584102200142,
+  "balanced_accuracy": 0.8205293987431341,
+  "precision": 0.9307354891359788,
+  "recall_tpr": 0.7109795059611937,
+  "specificity_tnr": 0.9300792915250746,
+  "false_alarm_rate": 0.06992070847492535,
+  "f1": 0.8061494963774518,
+  "training_time_seconds": 711.5037836999982,
+  "best_validation_f1": 0.9666894431158183,
+  "seed": 45,
+  "device": "cuda",
+  "train_samples_before_sampling": 113375,
+  "train_samples_after_sampling": 119576,
+  "validation_samples": 12598,
+  "test_samples": 22544,
+  "input_features": 35
+}

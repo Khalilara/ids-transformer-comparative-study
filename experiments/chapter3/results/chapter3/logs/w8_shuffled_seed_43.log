@@ -1,0 +1,136 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1783631918.662803   23432 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1783631921.534852   23432 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[Initialisation] variant=w8_shuffled seed=43 window=8 ordered=False
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[TensorFlow] GPU disponibles: []
+WARNING:tensorflow:From C:\Users\hp\Downloads\Memoire_ING3_Template\Memoire_ING3_Template\.venv311\Lib\site-packages\keras\src\backend\tensorflow\core.py:232: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+E0000 00:00:1783632008.464888   23432 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_54}}
+E0000 00:00:1783632233.671593   23432 node_def_util.cc:682] NodeDef mentions attribute use_unbounded_threadpool which is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_54}}
+Using cache file path: results\chapter3\cache\NSL-KDD-official_0_QdLmZHuh8yOmlGcKBEkf7hepImY0_Z6iup3O00G2juemnsDdj49R0C5g0.feather
+Reading directly from cache results\chapter3\cache\NSL-KDD-official_0_QdLmZHuh8yOmlGcKBEkf7hepImY0_Z6iup3O00G2juemnsDdj49R0C5g0.feather...
+Building eval dataset...
+Splitting dataset to featurewise...
+Evaluation dataset is built!
+Positive samples in eval set: 12833
+Negative samples in eval set: 9711
+Epoch = 0 / 20 (early stop in 5), step = 0, loss = 0.73599, results = [0.7359853982925415, 0.5390625] -- elapsed (train): 0.00s
+Epoch = 0 / 20 (early stop in 5), step = 36, loss = 0.20941, results = [0.20940592885017395, 0.9212415814399719] -- elapsed (train): 1.47s
+Epoch = 0 / 20 (early stop in 5), step = 74, loss = 0.15322, results = [0.15322400629520416, 0.9466666579246521] -- elapsed (train): 3.00s
+Epoch = 0 / 20 (early stop in 5), step = 110, loss = 0.13202, results = [0.13202470541000366, 0.9561514854431152] -- elapsed (train): 4.60s
+Epoch = 1 / 20 (early stop in 5), step = 21, loss = 0.11649, results = [0.11649034172296524, 0.9611979126930237] -- elapsed (train): 6.21s
+Epoch = 1 / 20 (early stop in 5), step = 61, loss = 0.10471, results = [0.10470684617757797, 0.9646381735801697] -- elapsed (train): 7.78s
+Epoch = 1 / 20 (early stop in 5), step = 101, loss = 0.09525, results = [0.09525217115879059, 0.967323362827301] -- elapsed (train): 9.36s
+Epoch = 2 / 20 (early stop in 5), step = 13, loss = 0.08786, results = [0.087863989174366, 0.969589114189148] -- elapsed (train): 10.97s
+Epoch = 2 / 20 (early stop in 5), step = 49, loss = 0.08248, results = [0.0824754387140274, 0.9712775945663452] -- elapsed (train): 12.37s
+Epoch = 2 / 20 (early stop in 5), step = 89, loss = 0.07745, results = [0.07744956016540527, 0.9728369116783142] -- elapsed (train): 13.97s
+Epoch = 3 / 20 (early stop in 5), step = 1, loss = 0.07405, results = [0.07405127584934235, 0.9739920496940613] -- elapsed (train): 15.53s
+Epoch = 3 / 20 (early stop in 5), step = 40, loss = 0.07064, results = [0.07063759118318558, 0.9752205610275269] -- elapsed (train): 17.08s
+Epoch = 3 / 20 (early stop in 5), step = 80, loss = 0.06685, results = [0.0668465793132782, 0.9766800999641418] -- elapsed (train): 18.67s
+Epoch = 3 / 20 (early stop in 5), step = 120, loss = 0.06469, results = [0.06469354778528214, 0.9773050546646118] -- elapsed (train): 20.24s
+Epoch = 4 / 20 (early stop in 5), step = 27, loss = 0.06259, results = [0.06259481608867645, 0.9781249761581421] -- elapsed (train): 21.70s
+Epoch = 4 / 20 (early stop in 5), step = 60, loss = 0.06071, results = [0.0607086718082428, 0.9787030816078186] -- elapsed (train): 23.27s
+Epoch = 4 / 20 (early stop in 5), step = 99, loss = 0.05863, results = [0.05863131210207939, 0.9794474840164185] -- elapsed (train): 24.82s
+Epoch = 5 / 20 (early stop in 5), step = 10, loss = 0.05690, results = [0.05689914524555206, 0.9800066947937012] -- elapsed (train): 26.42s
+Epoch = 5 / 20 (early stop in 5), step = 49, loss = 0.05485, results = [0.05485283583402634, 0.9806838631629944] -- elapsed (train): 27.98s
+Epoch = 5 / 20 (early stop in 5), step = 89, loss = 0.05351, results = [0.05351324751973152, 0.9811429977416992] -- elapsed (train): 29.58s
+Epoch = 6 / 20 (early stop in 5), step = 1, loss = 0.05186, results = [0.05186489596962929, 0.9816558361053467] -- elapsed (train): 31.14s
+Epoch = 6 / 20 (early stop in 5), step = 37, loss = 0.05092, results = [0.050918757915496826, 0.9819808602333069] -- elapsed (train): 32.57s
+Epoch = 6 / 20 (early stop in 5), step = 77, loss = 0.04956, results = [0.0495552159845829, 0.9823988080024719] -- elapsed (train): 34.15s
+Epoch = 6 / 20 (early stop in 5), step = 117, loss = 0.04874, results = [0.04874028265476227, 0.9826908111572266] -- elapsed (train): 35.69s
+Epoch 6 yielded predictions: (22544,), overall balanced accuracy: 76.34%, TP = 7,736 / 12,833, TN = 8,973 / 9,711
+Epoch = 7 / 20 (early stop in 5), step = 0, loss = 0.04857, results = [0.04856984689831734, 0.9827637076377869] -- elapsed (train): 36.15s
+Epoch = 7 / 20 (early stop in 5), step = 30, loss = 0.04798, results = [0.04797792807221413, 0.9829928278923035] -- elapsed (train): 37.60s
+Epoch = 7 / 20 (early stop in 5), step = 49, loss = 0.04743, results = [0.04742634296417236, 0.9831857681274414] -- elapsed (train): 38.82s
+Epoch = 7 / 20 (early stop in 5), step = 69, loss = 0.04714, results = [0.04713667929172516, 0.983339786529541] -- elapsed (train): 40.11s
+Epoch = 7 / 20 (early stop in 5), step = 89, loss = 0.04672, results = [0.046724047511816025, 0.9834796786308289] -- elapsed (train): 41.40s
+Epoch = 7 / 20 (early stop in 5), step = 109, loss = 0.04646, results = [0.046460818499326706, 0.9835828542709351] -- elapsed (train): 42.65s
+Epoch = 8 / 20 (early stop in 5), step = 1, loss = 0.04603, results = [0.04603246971964836, 0.9837430119514465] -- elapsed (train): 43.93s
+Epoch = 8 / 20 (early stop in 5), step = 19, loss = 0.04558, results = [0.04557548090815544, 0.9839110374450684] -- elapsed (train): 45.11s
+Epoch = 8 / 20 (early stop in 5), step = 38, loss = 0.04519, results = [0.045187316834926605, 0.9840810298919678] -- elapsed (train): 46.36s
+Epoch = 8 / 20 (early stop in 5), step = 58, loss = 0.04481, results = [0.04480571672320366, 0.984223484992981] -- elapsed (train): 47.62s
+Epoch = 8 / 20 (early stop in 5), step = 78, loss = 0.04447, results = [0.044472597539424896, 0.9843820929527283] -- elapsed (train): 48.90s
+Epoch = 8 / 20 (early stop in 5), step = 98, loss = 0.04413, results = [0.044126905500888824, 0.9845280647277832] -- elapsed (train): 50.17s
+Epoch = 8 / 20 (early stop in 5), step = 117, loss = 0.04377, results = [0.04377491772174835, 0.984655499458313] -- elapsed (train): 51.43s
+Epoch = 9 / 20 (early stop in 5), step = 9, loss = 0.04347, results = [0.04347283020615578, 0.9847447872161865] -- elapsed (train): 52.74s
+Epoch = 9 / 20 (early stop in 5), step = 28, loss = 0.04311, results = [0.04310775175690651, 0.9848579168319702] -- elapsed (train): 53.96s
+Epoch = 9 / 20 (early stop in 5), step = 47, loss = 0.04279, results = [0.04278579354286194, 0.9849869608879089] -- elapsed (train): 55.22s
+Epoch = 9 / 20 (early stop in 5), step = 67, loss = 0.04252, results = [0.04251760616898537, 0.9850986003875732] -- elapsed (train): 56.52s
+Epoch = 9 / 20 (early stop in 5), step = 87, loss = 0.04229, results = [0.04229143634438515, 0.9851940274238586] -- elapsed (train): 57.79s
+Epoch = 9 / 20 (early stop in 5), step = 107, loss = 0.04195, results = [0.04195142164826393, 0.9853236675262451] -- elapsed (train): 59.07s
+Epoch = 9 / 20 (early stop in 5), step = 127, loss = 0.04177, results = [0.04177308827638626, 0.985424816608429] -- elapsed (train): 60.33s
+Epoch = 10 / 20 (early stop in 5), step = 16, loss = 0.04151, results = [0.04150860756635666, 0.985495388507843] -- elapsed (train): 61.42s
+Epoch = 10 / 20 (early stop in 5), step = 35, loss = 0.04109, results = [0.041094664484262466, 0.985657274723053] -- elapsed (train): 62.66s
+Epoch = 10 / 20 (early stop in 5), step = 54, loss = 0.04090, results = [0.04090460389852524, 0.9857385158538818] -- elapsed (train): 63.89s
+Epoch = 10 / 20 (early stop in 5), step = 74, loss = 0.04072, results = [0.040721021592617035, 0.9857818484306335] -- elapsed (train): 65.17s
+Epoch = 10 / 20 (early stop in 5), step = 94, loss = 0.04043, results = [0.040433697402477264, 0.9858750104904175] -- elapsed (train): 66.46s
+Epoch = 10 / 20 (early stop in 5), step = 114, loss = 0.04017, results = [0.0401742048561573, 0.9859710931777954] -- elapsed (train): 67.77s
+Epoch = 11 / 20 (early stop in 5), step = 6, loss = 0.03998, results = [0.03998398780822754, 0.9860368967056274] -- elapsed (train): 69.07s
+Epoch = 11 / 20 (early stop in 5), step = 26, loss = 0.03966, results = [0.03966103866696358, 0.9861117005348206] -- elapsed (train): 70.35s
+Epoch = 11 / 20 (early stop in 5), step = 46, loss = 0.03950, results = [0.03949620574712753, 0.9861898422241211] -- elapsed (train): 71.62s
+Epoch = 11 / 20 (early stop in 5), step = 65, loss = 0.03933, results = [0.039328433573246, 0.9862353801727295] -- elapsed (train): 72.81s
+Epoch = 11 / 20 (early stop in 5), step = 85, loss = 0.03900, results = [0.039001841098070145, 0.9863516688346863] -- elapsed (train): 74.12s
+Epoch = 11 / 20 (early stop in 5), step = 105, loss = 0.03876, results = [0.038758765906095505, 0.9864339232444763] -- elapsed (train): 75.36s
+Epoch = 11 / 20 (early stop in 5), step = 125, loss = 0.03850, results = [0.03850020840764046, 0.9865140318870544] -- elapsed (train): 76.64s
+Epoch = 12 / 20 (early stop in 5), step = 14, loss = 0.03838, results = [0.03838404268026352, 0.9865509867668152] -- elapsed (train): 77.77s
+Epoch = 12 / 20 (early stop in 5), step = 33, loss = 0.03815, results = [0.038150813430547714, 0.986659049987793] -- elapsed (train): 79.02s
+Epoch = 12 / 20 (early stop in 5), step = 53, loss = 0.03790, results = [0.037900570780038834, 0.9867334961891174] -- elapsed (train): 80.29s
+Epoch = 12 / 20 (early stop in 5), step = 76, loss = 0.03773, results = [0.03773399814963341, 0.9868161082267761] -- elapsed (train): 81.58s
+Epoch = 12 / 20 (early stop in 5), step = 96, loss = 0.03756, results = [0.03755628317594528, 0.9868962168693542] -- elapsed (train): 82.87s
+Epoch = 12 / 20 (early stop in 5), step = 115, loss = 0.03734, results = [0.03733671084046364, 0.9869760274887085] -- elapsed (train): 84.12s
+Epoch = 13 / 20 (early stop in 5), step = 7, loss = 0.03729, results = [0.037291284650564194, 0.9869635701179504] -- elapsed (train): 85.42s
+Epoch = 13 / 20 (early stop in 5), step = 26, loss = 0.03711, results = [0.03710652142763138, 0.9870084524154663] -- elapsed (train): 86.65s
+Epoch = 13 / 20 (early stop in 5), step = 45, loss = 0.03688, results = [0.03688279166817665, 0.9870796799659729] -- elapsed (train): 87.86s
+Epoch = 13 / 20 (early stop in 5), step = 65, loss = 0.03678, results = [0.036775488406419754, 0.9871116280555725] -- elapsed (train): 89.08s
+Epoch = 13 / 20 (early stop in 5), step = 84, loss = 0.03664, results = [0.03664202243089676, 0.987175703048706] -- elapsed (train): 90.30s
+Epoch = 13 / 20 (early stop in 5), step = 103, loss = 0.03643, results = [0.036432985216379166, 0.9872649312019348] -- elapsed (train): 91.52s
+Epoch = 13 / 20 (early stop in 5), step = 123, loss = 0.03632, results = [0.03631554916501045, 0.9873200058937073] -- elapsed (train): 92.85s
+Epoch = 14 / 20 (early stop in 5), step = 12, loss = 0.03619, results = [0.03618741035461426, 0.9873701333999634] -- elapsed (train): 93.93s
+Epoch = 14 / 20 (early stop in 5), step = 31, loss = 0.03608, results = [0.03607533872127533, 0.9874289035797119] -- elapsed (train): 95.16s
+Epoch = 14 / 20 (early stop in 5), step = 51, loss = 0.03606, results = [0.03605536371469498, 0.9874593019485474] -- elapsed (train): 96.45s
+Epoch = 14 / 20 (early stop in 5), step = 71, loss = 0.03592, results = [0.035920675843954086, 0.9875058531761169] -- elapsed (train): 97.75s
+Epoch = 14 / 20 (early stop in 5), step = 90, loss = 0.03572, results = [0.035724714398384094, 0.9875614047050476] -- elapsed (train): 98.98s
+Epoch = 14 / 20 (early stop in 5), step = 110, loss = 0.03554, results = [0.03554056957364082, 0.9876428842544556] -- elapsed (train): 100.25s
+Epoch = 15 / 20 (early stop in 5), step = 1, loss = 0.03536, results = [0.03535731881856918, 0.9877040386199951] -- elapsed (train): 101.48s
+Epoch = 15 / 20 (early stop in 5), step = 21, loss = 0.03522, results = [0.0352197103202343, 0.9877421855926514] -- elapsed (train): 102.78s
+Epoch = 15 / 20 (early stop in 5), step = 41, loss = 0.03506, results = [0.03506319969892502, 0.9877994656562805] -- elapsed (train): 104.01s
+Epoch = 15 / 20 (early stop in 5), step = 70, loss = 0.03481, results = [0.03481383994221687, 0.9878829717636108] -- elapsed (train): 105.47s
+Epoch = 15 / 20 (early stop in 5), step = 103, loss = 0.03465, results = [0.034654341638088226, 0.9879531264305115] -- elapsed (train): 106.99s
+Epoch = 16 / 20 (early stop in 5), step = 4, loss = 0.03445, results = [0.03445076569914818, 0.9880396127700806] -- elapsed (train): 108.44s
+Epoch = 16 / 20 (early stop in 5), step = 42, loss = 0.03414, results = [0.03413724526762962, 0.9881448745727539] -- elapsed (train): 110.02s
+Epoch = 16 / 20 (early stop in 5), step = 81, loss = 0.03380, results = [0.03380353003740311, 0.98828125] -- elapsed (train): 111.62s
+Epoch = 16 / 20 (early stop in 5), step = 120, loss = 0.03341, results = [0.033414166420698166, 0.9884271025657654] -- elapsed (train): 113.22s
+Epoch = 17 / 20 (early stop in 5), step = 31, loss = 0.03301, results = [0.033010318875312805, 0.9885678291320801] -- elapsed (train): 114.80s
+Epoch = 17 / 20 (early stop in 5), step = 70, loss = 0.03288, results = [0.032875340431928635, 0.988641083240509] -- elapsed (train): 116.42s
+Epoch = 17 / 20 (early stop in 5), step = 109, loss = 0.03267, results = [0.03267350420355797, 0.9886981844902039] -- elapsed (train): 118.03s
+Epoch = 18 / 20 (early stop in 5), step = 17, loss = 0.03238, results = [0.03238314390182495, 0.9888195991516113] -- elapsed (train): 119.55s
+Epoch = 18 / 20 (early stop in 5), step = 56, loss = 0.03211, results = [0.03211376816034317, 0.9889215230941772] -- elapsed (train): 121.16s
+Epoch = 18 / 20 (early stop in 5), step = 95, loss = 0.03198, results = [0.03197756037116051, 0.9889941215515137] -- elapsed (train): 122.74s
+Epoch = 19 / 20 (early stop in 5), step = 3, loss = 0.03177, results = [0.03176790848374367, 0.9890926480293274] -- elapsed (train): 124.34s
+Epoch = 19 / 20 (early stop in 5), step = 41, loss = 0.03157, results = [0.0315718874335289, 0.9891780614852905] -- elapsed (train): 125.95s
+Epoch = 19 / 20 (early stop in 5), step = 79, loss = 0.03133, results = [0.03132930397987366, 0.9892733693122864] -- elapsed (train): 127.51s
+Epoch = 19 / 20 (early stop in 5), step = 118, loss = 0.03112, results = [0.031115218997001648, 0.9893485307693481] -- elapsed (train): 129.09s
+Epoch 19 yielded predictions: (22544,), overall balanced accuracy: 79.39%, TP = 8,508 / 12,833, TN = 8,981 / 9,711
+{
+  "variant": "w8_shuffled",
+  "seed": 43,
+  "window_size": 8,
+  "ordered_context": false,
+  "accuracy_balanced": 0.793902887182262,
+  "f1": 0.770966426532554,
+  "recall_tpr": 0.662978259175563,
+  "specificity_tnr": 0.924827515188961,
+  "false_alarm_rate": 0.07517248481103903,
+  "TP": 8508,
+  "FP": 730,
+  "TN": 8981,
+  "FN": 4325,
+  "training_time_seconds": 314.4447500000242,
+  "final_epoch": 19,
+  "model_parameters": 180545,
+  "tensorflow_version": "2.21.0",
+  "tensorflow_gpus": []
+}
+Resultats enregistres dans: C:\Users\hp\Downloads\Memoire_ING3_Template\Memoire_ING3_Template\experiments\chapter3\results\chapter3\w8_shuffled\seed_43

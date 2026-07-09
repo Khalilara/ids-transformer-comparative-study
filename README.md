@@ -1,62 +1,54 @@
 # IDS Transformer Comparative Study
 
-This repository contains a reproduction of the improved Transformer model for
-network intrusion detection (record-based) from Liu and Wu (Applied Sciences,
-2023). It includes the model implementation, training script, and datasets used
-for experiments on NSL-KDD.
+Reproducible comparison of two Transformer formulations for network intrusion
+detection:
 
-## Contents
+1. Liu and Wu (2023): classification of isolated NSL-KDD records with PyTorch;
+2. Manocchio et al. (2024): windows of flows with the official FlowTransformer
+   framework.
 
-- `Contenue Memoire/liu_wu_transformer.py`
-  - PyTorch implementation of the improved Transformer encoder for tabular IDS.
-- `Contenue Memoire/train_nsl_kdd.py`
-  - End-to-end training script with preprocessing, SAE, sampling, and metrics.
-- `Contenue Memoire/Datasets/NSL_KDD_Train.csv`
-- `Contenue Memoire/Datasets/NSL_KDD_Test.csv`
-- `Contenue Memoire/Intrusion Detection Model Based on Improved Transformer.pdf`
+The experiments distinguish attention between features of one flow from
+attention across a window of flows. NSL-KDD is not a reliable chronological
+capture, so sequential results are interpreted as benchmark ablations rather
+than proof of real temporal causality.
 
-## Environment
+## Repository layout
 
-Recommended:
-- Windows 10/11
-- Python 3.11
-- NVIDIA GPU with CUDA 12.1
+- `Contenue Memoire/Code`: chapter 2 implementation and result aggregation;
+- `experiments/chapter3`: chapter 3 driver, aggregation and local framework patch;
+- `Contenue Memoire/ch3_flowtransformer`: official FlowTransformer Git submodule;
+- `Contenue Memoire/Datasets`: official NSL-KDD train/test files;
+- `experiments/prepare_nsl_kdd.py`: generation of header-based CSV files.
 
-Install dependencies:
+## Setup
 
-```
-python -m pip install numpy pandas scikit-learn imbalanced-learn
-python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
-```
-
-## Training (NSL-KDD)
-
-Binary classification (as in Liu and Wu 2023):
-
-```
-python "Contenue Memoire/train_nsl_kdd.py" \
-  --train "Contenue Memoire/Datasets/NSL_KDD_Train.csv" \
-  --test "Contenue Memoire/Datasets/NSL_KDD_Test.csv" \
-  --mode binary --use-sae --use-sampling --use-focal
+```powershell
+git clone --recurse-submodules https://github.com/Khalilara/ids-transformer-comparative-study.git
+cd ids-transformer-comparative-study
+python experiments\prepare_nsl_kdd.py
+python -m pip install -r "Contenue Memoire\Code\requirements.txt"
 ```
 
-Multi-class classification with two-stage learning:
+Apply the documented compatibility and ablation patch to the official
+FlowTransformer checkout:
 
+```powershell
+git -C "Contenue Memoire\ch3_flowtransformer" apply `
+  "experiments\chapter3\flowtransformer-local.patch"
 ```
-python "Contenue Memoire/train_nsl_kdd.py" \
-  --train "Contenue Memoire/Datasets/NSL_KDD_Train.csv" \
-  --test "Contenue Memoire/Datasets/NSL_KDD_Test.csv" \
-  --mode multiclass --two-stage --use-sae --use-sampling --use-focal
-```
 
-## Notes
+Detailed commands are available in:
 
-- The script prints training progress, validation metrics, and final test metrics.
-- GPU usage depends on batch size and CUDA availability.
+- [`Contenue Memoire/Code/README.md`](Contenue%20Memoire/Code/README.md);
+- [`experiments/chapter3/README.md`](experiments/chapter3/README.md).
 
-## Citation
+Generated weights, caches, predictions and figures are intentionally ignored.
+Summary CSV files and selected manuscript figures may be committed after review.
 
-Liu, Y.; Wu, L. Intrusion Detection Model Based on Improved Transformer.
-Applied Sciences, 2023, 13, 6251. https://doi.org/10.3390/app13106251
+## Core references
 
-The included PDF is the open access article distributed under CC BY 4.0.
+- Y. Liu and L. Wu, "Intrusion Detection Model Based on Improved Transformer,"
+  *Applied Sciences*, 13(10), 6251, 2023.
+- L. D. Manocchio et al., "FlowTransformer: A Transformer Framework for
+  Flow-based Network Intrusion Detection Systems," *Expert Systems with
+  Applications*, 241, 122564, 2024.

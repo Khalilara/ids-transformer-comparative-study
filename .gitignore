@@ -1,0 +1,33 @@
+.venv*/
+**/__pycache__/
+*.pyc
+
+# Generated experiment artifacts
+**/results/
+**/cache/
+**/models/
+*.pt
+*.h5
+
+# Generated manuscript artifacts
+Manuscrit/*.aux
+Manuscrit/*.bbl
+Manuscrit/*.bcf
+Manuscrit/*.blg
+Manuscrit/*.log
+Manuscrit/*.out
+Manuscrit/*.run.xml
+Manuscrit/*.toc
+Manuscrit/*.lof
+Manuscrit/*.lot
+Manuscrit/*.glo
+Manuscrit/*.gls
+Manuscrit/*.acn
+Manuscrit/*.acr
+Manuscrit/*.alg
+Manuscrit/*.ist
+Manuscrit/*.ptc
+Manuscrit/*.maf
+Manuscrit/*.pdf
+_build_final/
+PDF/

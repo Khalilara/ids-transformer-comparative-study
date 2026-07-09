@@ -37,17 +37,10 @@ Depuis ce dossier :
 ## Experiences completes
 
 ```powershell
-$variants = "w1", "w8", "w8_shuffled"
-$seeds = 42, 43, 44, 45, 46
-foreach ($variant in $variants) {
-  foreach ($seed in $seeds) {
-    & "..\..\.venv311\Scripts\python.exe" run_chapter3.py `
-      --train "..\..\Contenue Memoire\Datasets\NSL_KDD_Train_with_headers.csv" `
-      --test "..\..\Contenue Memoire\Datasets\NSL_KDD_Test_with_headers.csv" `
-      --output results\chapter3 --variant $variant --seed $seed `
-      --epochs 20 --steps-per-epoch 128 --patience 5
-  }
-}
+& "..\..\.venv311\Scripts\python.exe" run_all.py `
+  --train "..\..\Contenue Memoire\Datasets\NSL_KDD_Train_with_headers.csv" `
+  --test "..\..\Contenue Memoire\Datasets\NSL_KDD_Test_with_headers.csv" `
+  --output results\chapter3 --epochs 20 --steps-per-epoch 128
 ```
 
 Puis :

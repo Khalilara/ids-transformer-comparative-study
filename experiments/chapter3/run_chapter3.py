@@ -149,7 +149,7 @@ def main() -> None:
         "NSL-KDD-official",
         dataset,
         NamedDatasetSpecifications.nsl_kdd,
-        cache_path=str(output / "cache"),
+        cache_path=str(Path(args.output) / "cache"),
         evaluation_dataset_sampling=EvaluationDatasetSampling.FilterColumn,
         evaluation_percent=0.0,
     )

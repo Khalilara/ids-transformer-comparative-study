@@ -47,6 +47,15 @@ index 77e3f64..65b16ee 100644
 +        eval_X = get_windows_for_indices(indices_test, evaluation_windows_ordered)
          print(f"Splitting dataset to featurewise...")
          eval_featurewise_X = samplewise_to_featurewise(eval_X)
+@@ -403,7 +407,7 @@ class FlowTransformer:
+         epoch_results = []
+ 
+         def run_evaluation(epoch):
+-            pred_y = m.predict(eval_featurewise_X, verbose=True)
++            pred_y = m.predict(eval_featurewise_X, verbose=False)
+             pred_y = pred_y.reshape(-1) > 0.5
+ 
+             pred_P = pred_y
 @@ -559,11 +563,14 @@ class FlowTransformer:
                  for i1 in indices:
                      X.append(self.X.iloc[(i1 - self.parameters.window_size) + 1:i1 + 1])

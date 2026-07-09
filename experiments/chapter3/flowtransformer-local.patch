@@ -1,0 +1,93 @@
+diff --git a/framework/flow_transformer.py b/framework/flow_transformer.py
+index 77e3f64..65b16ee 100644
+--- a/framework/flow_transformer.py
++++ b/framework/flow_transformer.py
+@@ -204,7 +204,7 @@ class FlowTransformer:
+             assert col_name in dataset.columns
+             new_features.append(col_name)
+ 
+-            col_values = dataset[col_name].values
++            col_values = dataset[col_name].values.copy()
+             col_values[~np.isfinite(col_values)] = 0
+             col_values[col_values < -numerical_filter] = 0
+             col_values[col_values > numerical_filter] = 0
+@@ -312,6 +312,7 @@ class FlowTransformer:
+ 
+         return df
+ 
+-    def evaluate(self, m:keras.Model, batch_size, early_stopping_patience:int=5, epochs:int=100, steps_per_epoch:int=128):
++    def evaluate(self, m:keras.Model, batch_size, early_stopping_patience:int=5, epochs:int=100,
++                 steps_per_epoch:int=128, evaluation_windows_ordered:bool=True):
+         n_malicious_per_batch = int(0.5 * batch_size)
+         n_legit_per_batch = batch_size - n_malicious_per_batch
+@@ -341,11 +342,14 @@ class FlowTransformer:
+                 for i1 in indices:
+                     X.append(self.X.iloc[(i1 - self.parameters.window_size) + 1:i1 + 1])
+             else:
+-                context_indices_batch = np.random.choice(indices_train, size=(batch_size, self.parameters.window_size),
+-                                                         replace=False).reshape(-1)
++                context_indices_batch = self.rs.choice(
++                    indices_train,
++                    size=(len(indices), self.parameters.window_size),
++                    replace=True
++                )
+                 context_indices_batch[:, -1] = indices
+ 
+-                for index in context_indices_batch:
+-                    X.append(self.X.iloc[index])
++                for context_indices in context_indices_batch:
++                    X.append(self.X.iloc[context_indices])
+ 
+             return X
+@@ -378,6 +382,6 @@ class FlowTransformer:
+             return featurewise_X
+ 
+         print(f"Building eval dataset...")
+-        eval_X = get_windows_for_indices(indices_test, True)
++        eval_X = get_windows_for_indices(indices_test, evaluation_windows_ordered)
+         print(f"Splitting dataset to featurewise...")
+         eval_featurewise_X = samplewise_to_featurewise(eval_X)
+@@ -559,11 +563,14 @@ class FlowTransformer:
+                 for i1 in indices:
+                     X.append(self.X.iloc[(i1 - self.parameters.window_size) + 1:i1 + 1])
+             else:
+-                context_indices_batch = np.random.choice(indices_train, size=(batch_size, self.parameters.window_size),
+-                                                         replace=False).reshape(-1)
++                context_indices_batch = self.rs.choice(
++                    indices_train,
++                    size=(len(indices), self.parameters.window_size),
++                    replace=True
++                )
+                 context_indices_batch[:, -1] = indices
+ 
+-                for index in context_indices_batch:
+-                    X.append(self.X.iloc[index])
++                for context_indices in context_indices_batch:
++                    X.append(self.X.iloc[context_indices])
+ 
+             return X
+diff --git a/implementations/transformers/basic/decoder_block.py b/implementations/transformers/basic/decoder_block.py
+index ac458c1..a28eea8 100644
+--- a/implementations/transformers/basic/decoder_block.py
++++ b/implementations/transformers/basic/decoder_block.py
+@@ -28,7 +28,7 @@ class TransformerDecoderBlock(Layer):
+         self.layernorm2 = LayerNormalization(epsilon=1e-6)
+ 
+     # noinspection PyMethodOverriding
+-    def call(self, inputs, training, mask=None):
++    def call(self, inputs, training=None, mask=None):
+         # inputs = (target_seq, enc_output)
+         target_seq = inputs
+         enc_output = inputs
+diff --git a/implementations/transformers/basic/encoder_block.py b/implementations/transformers/basic/encoder_block.py
+index af0a34b..5da2178 100644
+--- a/implementations/transformers/basic/encoder_block.py
++++ b/implementations/transformers/basic/encoder_block.py
+@@ -95,6 +95,6 @@ class TransformerEncoderBlock(layers.Layer):
+         self.feed_forward_layer_norm = layers.LayerNormalization(epsilon=layer_norm, name=f"{prefix}feed_forward_layer_norm")
+ 
+     # noinspection PyMethodOverriding
+-    def call(self, inputs, training, mask=None):
++    def call(self, inputs, training=None, mask=None):
+         x = inputs
+         x = self.attention(x, x) if self.attn_implementation == MultiHeadAttentionImplementation.Keras else self.attention(x, x, x, mask)

@@ -1,0 +1,3 @@
+[submodule "Contenue Memoire/ch3_flowtransformer"]
+	path = Contenue Memoire/ch3_flowtransformer
+	url = https://github.com/liamdm/FlowTransformer.git

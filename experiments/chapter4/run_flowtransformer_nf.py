@@ -166,12 +166,15 @@ def main() -> None:
         params=parameters,
         rs=np.random.RandomState(args.seed),
     )
-    dataset_name = f"NF-CSE-CIC-IDS2018-v2-prepared-{len(dataset)}-seed{args.seed}"
+    dataset_name = (
+        f"NF-CSE-CIC-IDS2018-v2-prepared-{args.variant}-"
+        f"w{window_size}-{len(dataset)}-seed{args.seed}"
+    )
     framework.load_dataset(
         dataset_name,
         dataset,
         dataset_specification(),
-        cache_path=str(Path(args.output) / "cache"),
+        cache_path=str(Path(args.output) / "cache" / args.variant),
         evaluation_dataset_sampling=EvaluationDatasetSampling.FilterColumn,
         evaluation_percent=0.0,
     )

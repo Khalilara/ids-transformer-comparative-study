@@ -59,9 +59,40 @@ def dataset_specification() -> DatasetSpecification:
 
 
 def load_prepared_frame(path: str, max_rows: int | None) -> pd.DataFrame:
-    frame = pd.read_csv(path, nrows=max_rows)
+    frame = pd.read_csv(path)
     if "is_test" not in frame.columns:
         raise ValueError("Le CSV doit contenir une colonne is_test.")
+    if max_rows and max_rows < len(frame):
+        strata = frame["is_test"].astype(str) + "_" + frame["Attack"].astype(str)
+        if strata.value_counts().min() >= 2:
+            frame = (
+                frame.groupby(strata, group_keys=False)
+                .apply(
+                    lambda group: group.sample(
+                        max(1, round(len(group) / len(frame) * max_rows)),
+                        random_state=42,
+                    )
+                )
+                .sample(frac=1.0, random_state=42)
+                .head(max_rows)
+                .reset_index(drop=True)
+            )
+        else:
+            frame = frame.sample(n=max_rows, random_state=42).reset_index(drop=True)
+
+    spec = dataset_specification()
+    frame[spec.include_fields] = (
+        frame[spec.include_fields]
+        .replace([np.inf, -np.inf], 0)
+        .fillna(0)
+        .clip(lower=0)
+    )
+    counts = frame["is_test"].value_counts().to_dict()
+    if len(counts) < 2:
+        raise ValueError(
+            "Le jeu charge doit contenir a la fois train et test. "
+            f"Distribution is_test={counts}"
+        )
     columns = [column for column in frame.columns if column != "is_test"] + ["is_test"]
     return frame[columns]
 
@@ -135,8 +166,9 @@ def main() -> None:
         params=parameters,
         rs=np.random.RandomState(args.seed),
     )
+    dataset_name = f"NF-CSE-CIC-IDS2018-v2-prepared-{len(dataset)}-seed{args.seed}"
     framework.load_dataset(
-        "NF-CSE-CIC-IDS2018-v2-prepared",
+        dataset_name,
         dataset,
         dataset_specification(),
         cache_path=str(Path(args.output) / "cache"),

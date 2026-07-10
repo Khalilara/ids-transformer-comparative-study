@@ -43,3 +43,13 @@ Le CSV genere contient une colonne `is_test` en derniere position :
 Les variantes sont les memes que dans le chapitre 3 : `w1`, `w8`,
 `w8_shuffled`. Cela permet de comparer l'effet du contexte inter-flows sur
 NSL-KDD et sur un dataset NetFlow moderne.
+
+## 4. Agreger les resultats
+
+```powershell
+& "..\..\.venv311\Scripts\python.exe" aggregate_chapter4.py `
+  --input results\chapter4_pilot
+```
+
+Cette commande produit `all_runs.csv`, `summary.csv` et les figures de
+comparaison utilisees dans le manuscrit.

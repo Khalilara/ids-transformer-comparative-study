@@ -28,8 +28,8 @@ Depuis ce dossier :
 
 ```powershell
 & "..\..\.venv311\Scripts\python.exe" run_chapter3.py `
-  --train "..\..\Contenue Memoire\Datasets\NSL_KDD_Train_with_headers.csv" `
-  --test "..\..\Contenue Memoire\Datasets\NSL_KDD_Test_with_headers.csv" `
+  --train "..\..\Contenue Memoire\Datasets\NSL_KDD\NSL_KDD_Train_with_headers.csv" `
+  --test "..\..\Contenue Memoire\Datasets\NSL_KDD\NSL_KDD_Test_with_headers.csv" `
   --output results\smoke --variant w8 --seed 42 `
   --epochs 1 --steps-per-epoch 2 --max-train 3000 --max-test 1000
 ```
@@ -38,8 +38,8 @@ Depuis ce dossier :
 
 ```powershell
 & "..\..\.venv311\Scripts\python.exe" run_all.py `
-  --train "..\..\Contenue Memoire\Datasets\NSL_KDD_Train_with_headers.csv" `
-  --test "..\..\Contenue Memoire\Datasets\NSL_KDD_Test_with_headers.csv" `
+  --train "..\..\Contenue Memoire\Datasets\NSL_KDD\NSL_KDD_Train_with_headers.csv" `
+  --test "..\..\Contenue Memoire\Datasets\NSL_KDD\NSL_KDD_Test_with_headers.csv" `
   --output results\chapter3 --epochs 20 --steps-per-epoch 128
 ```
 
@@ -52,3 +52,19 @@ Puis :
 
 Chaque execution conserve sa configuration, ses poids, ses historiques et ses
 figures. Les poids, caches et resultats bruts restent exclus de Git.
+
+## Analyse par famille d'attaque
+
+Depuis la racine du depot, apres les runs complets :
+
+```powershell
+& ".\.venv311\Scripts\python.exe" experiments\analyze_context_by_family.py `
+  --mode nsl `
+  --results experiments\chapter3\results\chapter3 `
+  --output experiments\context_family_analysis `
+  --train "Contenue Memoire\Datasets\NSL_KDD\NSL_KDD_Train_with_headers.csv" `
+  --test "Contenue Memoire\Datasets\NSL_KDD\NSL_KDD_Test_with_headers.csv"
+```
+
+La commande produit un resume par famille, les predictions exportees et deux
+figures : rappel par famille et gain `W=8 - W=1`.

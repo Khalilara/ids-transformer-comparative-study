@@ -53,3 +53,21 @@ NSL-KDD et sur un dataset NetFlow moderne.
 
 Cette commande produit `all_runs.csv`, `summary.csv` et les figures de
 comparaison utilisees dans le manuscrit.
+
+## 5. Analyse par famille d'attaque
+
+Depuis la racine du depot, apres les runs FlowTransformer :
+
+```powershell
+& ".\.venv311\Scripts\python.exe" experiments\analyze_context_by_family.py `
+  --mode nf `
+  --results experiments\chapter4\results\chapter4_pilot `
+  --output experiments\context_family_analysis `
+  --data "experiments\chapter4\data\nf_cse_cic_ids2018_chapter4.csv" `
+  --max-rows 100000
+```
+
+Cette analyse compare le rappel de `w1`, `w8` et `w8_shuffled` pour les familles
+Bot, Brute Force, DDoS, DoS, Infiltration et Web attacks. Elle permet de verifier
+si le contexte inter-flows aide vraiment les attaques qui devraient etre
+multi-flows.

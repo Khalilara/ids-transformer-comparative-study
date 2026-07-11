@@ -13,6 +13,10 @@
 Contenue Memoire/Datasets/NF-CSE-CIC-IDS2018-v2/
 experiments/chapter4/data/
 
+# Local family-context analysis intermediates
+experiments/context_family_analysis/cache_*/
+experiments/context_family_analysis/*_predictions.csv
+
 # Generated manuscript artifacts
 Manuscrit/*.aux
 Manuscrit/*.bbl

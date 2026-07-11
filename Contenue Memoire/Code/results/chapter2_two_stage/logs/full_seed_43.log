@@ -1,0 +1,73 @@
+[Initialisation] variant=full seed=43 device=cuda
+[SAE] Reduction de dimension commune aux deux etapes...
+[SAE] Epoque 01/10 loss=0.0100 val_loss=0.0027
+[SAE] Epoque 02/10 loss=0.0023 val_loss=0.0019
+[SAE] Epoque 03/10 loss=0.0018 val_loss=0.0016
+[SAE] Epoque 04/10 loss=0.0015 val_loss=0.0014
+[SAE] Epoque 05/10 loss=0.0014 val_loss=0.0013
+[SAE] Epoque 06/10 loss=0.0013 val_loss=0.0012
+[SAE] Epoque 07/10 loss=0.0012 val_loss=0.0012
+[SAE] Epoque 08/10 loss=0.0011 val_loss=0.0011
+[SAE] Epoque 09/10 loss=0.0011 val_loss=0.0011
+[SAE] Epoque 10/10 loss=0.0011 val_loss=0.0010
+[Sampling] Reequilibrage de l'etape binaire...
+[binary] Epoch 01/20 loss=0.1295 val_f1=0.8979 val_ba=0.9038
+[binary] Epoch 02/20 loss=0.0687 val_f1=0.9209 val_ba=0.9257
+[binary] Epoch 03/20 loss=0.0594 val_f1=0.9312 val_ba=0.9356
+[binary] Epoch 04/20 loss=0.0532 val_f1=0.9290 val_ba=0.9335
+[binary] Epoch 05/20 loss=0.0494 val_f1=0.9308 val_ba=0.9353
+[binary] Epoch 06/20 loss=0.0457 val_f1=0.9292 val_ba=0.9338
+[binary] Epoch 07/20 loss=0.0428 val_f1=0.9550 val_ba=0.9583
+[binary] Epoch 08/20 loss=0.0422 val_f1=0.9568 val_ba=0.9596
+[binary] Epoch 09/20 loss=0.0396 val_f1=0.9403 val_ba=0.9446
+[binary] Epoch 10/20 loss=0.0385 val_f1=0.9533 val_ba=0.9568
+[binary] Epoch 11/20 loss=0.0375 val_f1=0.9575 val_ba=0.9607
+[binary] Epoch 12/20 loss=0.0366 val_f1=0.9554 val_ba=0.9588
+[binary] Epoch 13/20 loss=0.0349 val_f1=0.9579 val_ba=0.9612
+[binary] Epoch 14/20 loss=0.0343 val_f1=0.9622 val_ba=0.9652
+[binary] Epoch 15/20 loss=0.0333 val_f1=0.9622 val_ba=0.9653
+[binary] Epoch 16/20 loss=0.0328 val_f1=0.9605 val_ba=0.9634
+[binary] Epoch 17/20 loss=0.0324 val_f1=0.9650 val_ba=0.9674
+[binary] Epoch 18/20 loss=0.0312 val_f1=0.9585 val_ba=0.9619
+[binary] Epoch 19/20 loss=0.0303 val_f1=0.9567 val_ba=0.9603
+[binary] Epoch 20/20 loss=0.0302 val_f1=0.9611 val_ba=0.9644
+[Sampling] Reequilibrage de l'etape familles d'attaques...
+[attack_family] Epoch 01/20 loss=0.1899 val_f1=0.4486 val_ba=0.5068
+[attack_family] Epoch 02/20 loss=0.0543 val_f1=0.5691 val_ba=0.5878
+[attack_family] Epoch 03/20 loss=0.0301 val_f1=0.5989 val_ba=0.6438
+[attack_family] Epoch 04/20 loss=0.0261 val_f1=0.6017 val_ba=0.6063
+[attack_family] Epoch 05/20 loss=0.0221 val_f1=0.5986 val_ba=0.6036
+[attack_family] Epoch 06/20 loss=0.0220 val_f1=0.6259 val_ba=0.6349
+[attack_family] Epoch 07/20 loss=0.0189 val_f1=0.6030 val_ba=0.6437
+[attack_family] Epoch 08/20 loss=0.0745 val_f1=0.5877 val_ba=0.6406
+[attack_family] Epoch 09/20 loss=0.0225 val_f1=0.6126 val_ba=0.6153
+[attack_family] Epoch 10/20 loss=0.0207 val_f1=0.6209 val_ba=0.6656
+[attack_family] Epoch 11/20 loss=0.0156 val_f1=0.6318 val_ba=0.6750
+[attack_family] Epoch 12/20 loss=0.0194 val_f1=0.6110 val_ba=0.6497
+[attack_family] Epoch 13/20 loss=0.0129 val_f1=0.6301 val_ba=0.6318
+[attack_family] Epoch 14/20 loss=0.0150 val_f1=0.6436 val_ba=0.6831
+[attack_family] Epoch 15/20 loss=0.0116 val_f1=0.6444 val_ba=0.6868
+[attack_family] Epoch 16/20 loss=0.0113 val_f1=0.6585 val_ba=0.7022
+[attack_family] Epoch 17/20 loss=0.0135 val_f1=0.6308 val_ba=0.6787
+[attack_family] Epoch 18/20 loss=0.0106 val_f1=0.6163 val_ba=0.6625
+[attack_family] Epoch 19/20 loss=0.0119 val_f1=0.6408 val_ba=0.6831
+[attack_family] Epoch 20/20 loss=0.0105 val_f1=0.6197 val_ba=0.6224
+{
+  "accuracy": 0.7071504613200852,
+  "balanced_accuracy": 0.49189873566613873,
+  "macro_f1": 0.4465156857683037,
+  "weighted_f1": 0.6673517116608364,
+  "macro_precision": 0.4334392946014507,
+  "macro_recall": 0.49189873566613873,
+  "seed": 43,
+  "variant": "full",
+  "device": "cuda",
+  "training_time_seconds": 4884.772635099944,
+  "train_rows": 113375,
+  "validation_rows": 12598,
+  "test_rows": 22544,
+  "input_features": 35,
+  "binary_train_rows_after_sampling": 119772,
+  "attack_train_rows_after_sampling": 124796
+}
+Resultats enregistres dans: C:\Users\hp\Downloads\Memoire_ING3_Template\Memoire_ING3_Template\Contenue Memoire\Code\results\chapter2_two_stage\full\seed_43

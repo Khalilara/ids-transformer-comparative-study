@@ -1,0 +1,4 @@
+,accuracy,accuracy,balanced_accuracy,balanced_accuracy,macro_f1,macro_f1,weighted_f1,weighted_f1,macro_precision,macro_precision,macro_recall,macro_recall
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+variant,,,,,,,,,,,,
+full,0.7426987224982258,0.03502467571201496,0.5316718723079357,0.023893122564563586,0.5060746550876164,0.04386663494726194,0.7118941116767334,0.040436111106366225,0.5788982470874623,0.09804296453434808,0.5316718723079357,0.023893122564563586

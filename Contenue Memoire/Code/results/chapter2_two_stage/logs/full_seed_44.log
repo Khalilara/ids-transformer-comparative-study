@@ -1,0 +1,57 @@
+[Initialisation] variant=full seed=44 device=cuda
+[SAE] Reduction de dimension commune aux deux etapes...
+[SAE] Epoque 01/10 loss=0.0101 val_loss=0.0029
+[SAE] Epoque 02/10 loss=0.0023 val_loss=0.0019
+[SAE] Epoque 03/10 loss=0.0017 val_loss=0.0016
+[SAE] Epoque 04/10 loss=0.0014 val_loss=0.0014
+[SAE] Epoque 05/10 loss=0.0013 val_loss=0.0012
+[SAE] Epoque 06/10 loss=0.0012 val_loss=0.0011
+[SAE] Epoque 07/10 loss=0.0011 val_loss=0.0011
+[SAE] Epoque 08/10 loss=0.0010 val_loss=0.0010
+[SAE] Epoque 09/10 loss=0.0009 val_loss=0.0009
+[SAE] Epoque 10/10 loss=0.0009 val_loss=0.0009
+[Sampling] Reequilibrage de l'etape binaire...
+[binary] Epoch 01/20 loss=0.1221 val_f1=0.9182 val_ba=0.9235
+[binary] Epoch 02/20 loss=0.0659 val_f1=0.9321 val_ba=0.9365
+[binary] Epoch 03/20 loss=0.0560 val_f1=0.9364 val_ba=0.9406
+[binary] Epoch 04/20 loss=0.0517 val_f1=0.9418 val_ba=0.9458
+[binary] Epoch 05/20 loss=0.0490 val_f1=0.9271 val_ba=0.9316
+[binary] Epoch 06/20 loss=0.0462 val_f1=0.9487 val_ba=0.9526
+[binary] Epoch 07/20 loss=0.0440 val_f1=0.9458 val_ba=0.9494
+[binary] Epoch 08/20 loss=0.0431 val_f1=0.9464 val_ba=0.9501
+[binary] Epoch 09/20 loss=0.0422 val_f1=0.9497 val_ba=0.9530
+[binary] Epoch 10/20 loss=0.0407 val_f1=0.9473 val_ba=0.9503
+[binary] Epoch 11/20 loss=0.0398 val_f1=0.9509 val_ba=0.9545
+[binary] Epoch 12/20 loss=0.0382 val_f1=0.9393 val_ba=0.9436
+[binary] Epoch 13/20 loss=0.0376 val_f1=0.9559 val_ba=0.9594
+[binary] Epoch 14/20 loss=0.0373 val_f1=0.9529 val_ba=0.9566
+[binary] Epoch 15/20 loss=0.0365 val_f1=0.9297 val_ba=0.9342
+[binary] Epoch 16/20 loss=0.0355 val_f1=0.9576 val_ba=0.9610
+[binary] Epoch 17/20 loss=0.0341 val_f1=0.9608 val_ba=0.9636
+[binary] Epoch 18/20 loss=0.0336 val_f1=0.9658 val_ba=0.9685
+[binary] Epoch 19/20 loss=0.0329 val_f1=0.9512 val_ba=0.9545
+[binary] Epoch 20/20 loss=0.0325 val_f1=0.9417 val_ba=0.9459
+[Sampling] Reequilibrage de l'etape familles d'attaques...
+[attack_family] Epoch 01/20 loss=0.1969 val_f1=0.4321 val_ba=0.5763
+[attack_family] Epoch 02/20 loss=0.0769 val_f1=0.4484 val_ba=0.5429
+[attack_family] Epoch 03/20 loss=0.0551 val_f1=0.4169 val_ba=0.5752
+[attack_family] Epoch 04/20 loss=0.0487 val_f1=0.4533 val_ba=0.6484
+[attack_family] Epoch 05/20 loss=0.0703 val_f1=0.4304 val_ba=0.5362
+[attack_family] Epoch 06/20 loss=0.0566 val_f1=0.5750 val_ba=0.6355
+[attack_family] Epoch 07/20 loss=0.0390 val_f1=0.5883 val_ba=0.6592
+[attack_family] Epoch 08/20 loss=0.0334 val_f1=0.6197 val_ba=0.5945
+[attack_family] Epoch 09/20 loss=0.0300 val_f1=0.5665 val_ba=0.5436
+[attack_family] Epoch 10/20 loss=0.0258 val_f1=0.5811 val_ba=0.6095
+[attack_family] Epoch 11/20 loss=0.0599 val_f1=0.3801 val_ba=0.5556
+[attack_family] Epoch 12/20 loss=0.0540 val_f1=0.5474 val_ba=0.7166
+[attack_family] Epoch 13/20 loss=0.0367 val_f1=0.5602 val_ba=0.6697
+Traceback (most recent call last):
+  File "C:\Users\hp\Downloads\Memoire_ING3_Template\Memoire_ING3_Template\Contenue Memoire\Code\train_nsl_kdd_two_stage.py", line 454, in <module>
+    main()
+  File "C:\Users\hp\Downloads\Memoire_ING3_Template\Memoire_ING3_Template\Contenue Memoire\Code\train_nsl_kdd_two_stage.py", line 388, in main
+    attack_model, attack_history = train_model(
+                                   ^^^^^^^^^^^^
+  File "C:\Users\hp\Downloads\Memoire_ING3_Template\Memoire_ING3_Template\Contenue Memoire\Code\train_nsl_kdd_two_stage.py", line 208, in train_model
+    total_loss += loss.item() * len(values)
+                  ^^^^^^^^^^^
+KeyboardInterrupt

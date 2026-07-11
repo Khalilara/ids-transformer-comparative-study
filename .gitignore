@@ -9,6 +9,10 @@
 *.pt
 *.h5
 
+# Large local datasets
+Contenue Memoire/Datasets/NF-CSE-CIC-IDS2018-v2/
+experiments/chapter4/data/
+
 # Generated manuscript artifacts
 Manuscrit/*.aux
 Manuscrit/*.bbl

@@ -1,0 +1,22 @@
+{
+  "train": "..\\Datasets\\NSL_KDD\\NSL_KDD_Train_with_headers.csv",
+  "test": "..\\Datasets\\NSL_KDD\\NSL_KDD_Test_with_headers.csv",
+  "output": "results\\chapter2_two_stage",
+  "variant": "full",
+  "seed": 45,
+  "epochs_binary": 20,
+  "epochs_attack": 20,
+  "batch_size": 256,
+  "num_workers": 0,
+  "sae_dim": 35,
+  "sae_epochs": 10,
+  "max_train": null,
+  "device": "cuda",
+  "families": [
+    "Normal",
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R"
+  ]
+}

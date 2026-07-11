@@ -1,0 +1,18 @@
+{
+  "accuracy": 0.7382452093683464,
+  "balanced_accuracy": 0.5469574162409334,
+  "macro_f1": 0.5295631839987698,
+  "weighted_f1": 0.6980989715392432,
+  "macro_precision": 0.6383174358280297,
+  "macro_recall": 0.5469574162409334,
+  "seed": 45,
+  "variant": "full",
+  "device": "cuda",
+  "training_time_seconds": 1364.5040814999957,
+  "train_rows": 113375,
+  "validation_rows": 12598,
+  "test_rows": 22544,
+  "input_features": 35,
+  "binary_train_rows_after_sampling": 119560,
+  "attack_train_rows_after_sampling": 124796
+}

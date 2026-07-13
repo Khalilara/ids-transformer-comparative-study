@@ -222,6 +222,20 @@ Cette prudence fait partie du résultat : la reproductibilité ne consiste pas
 seulement à relancer un modèle, mais aussi à borner ce que les scores permettent
 réellement de conclure.
 
+## Licence
+
+Le code original de ce dépôt est publié sous licence MIT, voir
+[`LICENSE`](LICENSE).
+
+Les composants tiers conservent leurs propres conditions de réutilisation :
+
+- le sous-module `Contenue Memoire/ch3_flowtransformer` dépend de la licence du
+  projet FlowTransformer original ;
+- les datasets doivent être utilisés selon les conditions de leurs auteurs ou
+  plateformes de diffusion ;
+- les articles scientifiques, PDF et documents bibliographiques ne sont pas
+  couverts par la licence MIT du code.
+
 ## Références principales
 
 - Y. Liu and L. Wu, "Intrusion Detection Model Based on Improved Transformer,"

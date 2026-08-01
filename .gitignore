@@ -11,7 +11,10 @@
 
 # Large local datasets
 Contenue Memoire/Datasets/NF-CSE-CIC-IDS2018-v2/
+Contenue Memoire/Datasets/CICIDS-2017/
+Contenue Memoire/Datasets/NSL_KDD/
 experiments/chapter4/data/
+experiments/chapter_cicids/data/
 
 # Local family-context analysis intermediates
 experiments/context_family_analysis/cache_*/

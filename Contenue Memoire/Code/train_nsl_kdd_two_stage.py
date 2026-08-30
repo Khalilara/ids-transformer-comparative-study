@@ -65,17 +65,21 @@ U2R = {
 }
 
 
+# Fonction de perte utilisée pour mieux apprendre les exemples difficiles.
 class FocalLoss(nn.Module):
+    # Initialise le facteur gamma qui module le poids des erreurs difficiles.
     def __init__(self, gamma: float = 2.0):
         super().__init__()
         self.gamma = gamma
 
+    # Calcule la focal loss à partir des sorties du modèle.
     def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
         cross_entropy = nn.functional.cross_entropy(logits, targets, reduction="none")
         probability = torch.exp(-cross_entropy)
         return (((1 - probability) ** self.gamma) * cross_entropy).mean()
 
 
+# Lit les paramètres de l'expérience deux étapes et la variante d'ablation.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Reproduction deux etapes Liu-Wu: binaire puis famille d'attaque."
@@ -95,6 +99,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Fixe l'aléatoire pour comparer les variantes sur des conditions répétables.
 def set_seed(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)
@@ -105,10 +110,12 @@ def set_seed(seed: int) -> None:
     torch.backends.cudnn.benchmark = False
 
 
+# Nettoie les labels NSL-KDD en supprimant espaces et point final.
 def clean_label(value: str) -> str:
     return str(value).strip().rstrip(".")
 
 
+# Mappe un label d'attaque NSL-KDD vers sa famille : Normal, DoS, Probe, R2L ou U2R.
 def family_label(value: str) -> int:
     label = clean_label(value)
     if label == "normal":
@@ -124,10 +131,12 @@ def family_label(value: str) -> int:
     raise ValueError(f"Famille inconnue pour l'attaque NSL-KDD: {label}")
 
 
+# Convertit toute une colonne de labels en indices de familles.
 def family_labels(labels: pd.Series) -> np.ndarray:
     return labels.map(family_label).astype(np.int64).to_numpy()
 
 
+# Prépare les labels de l'étape 2, uniquement pour les attaques.
 def attack_family_labels(labels: pd.Series) -> np.ndarray:
     values = family_labels(labels)
     if np.any(values == 0):
@@ -135,14 +144,17 @@ def attack_family_labels(labels: pd.Series) -> np.ndarray:
     return (values - 1).astype(np.int64)
 
 
+# Indique si la variante expérimentale utilise le SAE.
 def wants_sae(variant: str) -> bool:
     return variant in {"full", "no_sampling"}
 
 
+# Indique si la variante expérimentale utilise le rééquilibrage.
 def wants_sampling(variant: str) -> bool:
     return variant in {"full", "no_sae"}
 
 
+# Applique ENN puis Borderline-SMOTE pour rééquilibrer l'entraînement.
 def resample(values: np.ndarray, labels: np.ndarray, seed: int) -> Tuple[np.ndarray, np.ndarray]:
     if BorderlineSMOTE is None or EditedNearestNeighbours is None:
         raise RuntimeError("imbalanced-learn est requis pour le reechantillonnage.")
@@ -153,6 +165,7 @@ def resample(values: np.ndarray, labels: np.ndarray, seed: int) -> Tuple[np.ndar
     return values.astype(np.float32), labels.astype(np.int64)
 
 
+# Exécute le modèle sur un DataLoader et récupère labels réels/prédits.
 def predict(model: nn.Module, loader: DataLoader, device: torch.device) -> Tuple[np.ndarray, np.ndarray]:
     model.eval()
     labels, predictions = [], []
@@ -164,6 +177,7 @@ def predict(model: nn.Module, loader: DataLoader, device: torch.device) -> Tuple
     return np.concatenate(labels), np.concatenate(predictions)
 
 
+# Entraîne un Transformer pour une étape donnée : binaire ou famille d'attaque.
 def train_model(
     name: str,
     x_train: np.ndarray,
@@ -231,6 +245,7 @@ def train_model(
     return model, history
 
 
+# Combine les prédictions : normal reste normal, attaque reçoit la famille prédite.
 def combine_two_stage(
     binary_predictions: np.ndarray,
     attack_predictions: np.ndarray,
@@ -241,6 +256,7 @@ def combine_two_stage(
     return combined
 
 
+# Calcule les métriques multiclasse utilisées dans le mémoire.
 def metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float]:
     return {
         "accuracy": accuracy_score(y_true, y_pred),
@@ -252,6 +268,7 @@ def metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float]:
     }
 
 
+# Exporte prédictions, matrices, rapports et figures de l'expérience deux étapes.
 def save_outputs(
     output: Path,
     y_true: np.ndarray,
@@ -314,6 +331,7 @@ def save_outputs(
     plt.close(fig)
 
 
+# Orchestration complète du pipeline deux étapes et des ablations.
 def main() -> None:
     args = parse_args()
     set_seed(args.seed)

@@ -25,6 +25,7 @@ LABEL_COLUMNS = ["Label", "Attack"]
 USE_COLUMNS = FEATURE_COLUMNS + LABEL_COLUMNS
 
 
+# Lit les chemins et quotas pour créer un sous-ensemble NF reproductible.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Prepare un sous-ensemble reproductible de NF-CSE-CIC-IDS2018-v2."
@@ -40,10 +41,12 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Donne le quota de lignes à conserver selon que la classe est bénigne ou attaque.
 def cap_for_attack(attack: str, benign_cap: int, attack_cap: int) -> int:
     return benign_cap if attack == "Benign" else attack_cap
 
 
+# Ajoute un nouveau chunk au réservoir d'une classe sans dépasser le quota fixé.
 def bounded_concat(
     current: pd.DataFrame | None,
     incoming: pd.DataFrame,
@@ -59,6 +62,7 @@ def bounded_concat(
     return merged.reset_index(drop=True)
 
 
+# Parcourt le gros CSV par chunks, échantillonne par classe, crée train/test et stats.
 def main() -> None:
     args = parse_args()
     input_path = Path(args.input)

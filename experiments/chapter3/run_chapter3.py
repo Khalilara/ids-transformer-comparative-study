@@ -28,6 +28,7 @@ from implementations.pre_processings import StandardPreProcessing
 from implementations.transformers.basic_transformers import BasicTransformer
 
 
+# Lit les paramètres du run FlowTransformer sur NSL-KDD.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Reproduction FlowTransformer sur le split officiel NSL-KDD."
@@ -46,6 +47,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Charge un CSV NSL-KDD déjà préparé avec ses en-têtes.
 def load_frame(path: str) -> pd.DataFrame:
     frame = pd.read_csv(path)
     if "class" not in frame.columns:
@@ -55,6 +57,7 @@ def load_frame(path: str) -> pd.DataFrame:
     return frame.drop(columns=["class_binary"], errors="ignore")
 
 
+# Concatène train/test officiel et ajoute is_test pour que FlowTransformer sépare les deux.
 def prepare_official_split(args: argparse.Namespace) -> pd.DataFrame:
     train = load_frame(args.train)
     test = load_frame(args.test)
@@ -67,6 +70,7 @@ def prepare_official_split(args: argparse.Namespace) -> pd.DataFrame:
     return pd.concat([train, test], ignore_index=True)
 
 
+# Sauvegarde les courbes d'entraînement et la matrice de confusion du run.
 def save_figures(output: Path, train_results: pd.DataFrame, eval_results: pd.DataFrame) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     if not train_results.empty:
@@ -108,6 +112,7 @@ def save_figures(output: Path, train_results: pd.DataFrame, eval_results: pd.Dat
     plt.close(fig)
 
 
+# Orchestration d'un run : seed, variante W, modèle FlowTransformer, entraînement et exports.
 def main() -> None:
     args = parse_args()
     random.seed(args.seed)

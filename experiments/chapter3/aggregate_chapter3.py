@@ -17,6 +17,7 @@ METRICS = [
 ]
 
 
+# Agrege les resultats NSL-KDD FlowTransformer et prepare les sorties du chapitre 3.
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="results/chapter3")
@@ -70,7 +71,8 @@ def main() -> None:
         image = axis.imshow(matrix, cmap="Blues")
         for row in range(2):
             for column in range(2):
-                axis.text(column, row, f"{matrix[row, column]:,}", ha="center", va="center")
+                color = "#0B1F4D" if (row == 0 and column == 1) else "white"
+                axis.text(column, row, f"{matrix[row, column]:,}", ha="center", va="center", color=color, fontweight="bold")
         axis.set_xticks([0, 1], ["Normal", "Attaque"])
         axis.set_yticks([0, 1], ["Normal", "Attaque"])
         axis.set_xlabel("Prediction")

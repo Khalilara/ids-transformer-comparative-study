@@ -26,6 +26,7 @@ METRICS = [
 ]
 
 
+# Formate la synthese des variantes sous forme de tableau LaTeX.
 def latex_table(summary: pd.DataFrame) -> str:
     lines = [
         "\\begin{tabular}{lrrrrr}",
@@ -43,6 +44,7 @@ def latex_table(summary: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+# Compare visuellement les variantes sur balanced accuracy, F1 et rappel.
 def plot_variant_comparison(root: Path, frame: pd.DataFrame) -> None:
     means = frame.groupby("variant")[METRICS].mean().reindex(VARIANTS)
     stds = frame.groupby("variant")[METRICS].std().reindex(VARIANTS).fillna(0)
@@ -73,11 +75,11 @@ def plot_variant_comparison(root: Path, frame: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+# Trace le taux de fausses alertes moyen de chaque variante.
 def plot_false_alarm(root: Path, frame: pd.DataFrame) -> None:
     means = frame.groupby("variant")["false_alarm_rate"].mean().reindex(VARIANTS)
-    stds = frame.groupby("variant")["false_alarm_rate"].std().reindex(VARIANTS).fillna(0)
     fig, axis = plt.subplots(figsize=(7, 4))
-    axis.bar([LABELS[v] for v in VARIANTS], means, yerr=stds, capsize=4, color="#7B6D8D")
+    axis.bar([LABELS[v] for v in VARIANTS], means, color="#7B6D8D")
     axis.set_ylabel("False alarm rate")
     axis.set_title("False alarm rate on CICIDS-2017")
     axis.grid(axis="y", alpha=0.25)
@@ -86,6 +88,7 @@ def plot_false_alarm(root: Path, frame: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+# Recharge les fichiers de rappel par famille produits par chaque graine.
 def load_family_results(root: Path) -> pd.DataFrame:
     rows: list[pd.DataFrame] = []
     for variant in VARIANTS:
@@ -99,6 +102,7 @@ def load_family_results(root: Path) -> pd.DataFrame:
     return pd.concat(rows, ignore_index=True)
 
 
+# Genere les figures de rappel par famille et de gain W=8 par rapport a W=1.
 def plot_family_recall(root: Path, family: pd.DataFrame) -> None:
     if family.empty:
         return
@@ -138,6 +142,7 @@ def plot_family_recall(root: Path, family: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+# Additionne les matrices des graines pour obtenir une confusion cumulee par variante.
 def plot_cumulative_confusions(root: Path, frame: pd.DataFrame) -> None:
     for variant in VARIANTS:
         subset = frame[frame["variant"] == variant]
@@ -162,6 +167,7 @@ def plot_cumulative_confusions(root: Path, frame: pd.DataFrame) -> None:
         plt.close(fig)
 
 
+# Agrege tous les runs CICIDS et produit les CSV, tableaux LaTeX et figures finales.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Aggregate CICIDS-2017 results.")
     parser.add_argument("--input", default="results/chapter_cicids")

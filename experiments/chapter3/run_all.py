@@ -9,6 +9,7 @@ VARIANTS = ["w1", "w8", "w8_shuffled"]
 SEEDS = [42, 43, 44, 45, 46]
 
 
+# Lance toutes les variantes FlowTransformer NSL-KDD sur les graines definies.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lance les 15 runs du chapitre 3.")
     parser.add_argument("--train", required=True)

@@ -13,6 +13,7 @@ VARIANTS = ["w1", "w8_ordered", "w8_shuffled"]
 SEEDS = [42, 43, 44, 45, 46]
 
 
+# Lance toutes les combinaisons variante/graine du protocole CICIDS-2017.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run all CICIDS-2017 temporal experiments.")
     parser.add_argument("--train", required=True)

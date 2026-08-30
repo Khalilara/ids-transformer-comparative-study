@@ -21,6 +21,7 @@ TRAIN_PREFIXES = ("Monday", "Tuesday", "Wednesday")
 DROP_COLUMNS = {"Flow ID", "Source IP", "Destination IP"}
 
 
+# Rend les noms de colonnes compatibles avec les entrées Keras.
 def safe_column_name(column: str) -> str:
     """Return a stable column name accepted by Keras input layers."""
 
@@ -33,6 +34,7 @@ def safe_column_name(column: str) -> str:
     return column
 
 
+# Lit les chemins et paramètres de préparation du split temporel CICIDS-2017.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Prepare CICIDS-2017 temporal split.")
     parser.add_argument(
@@ -51,6 +53,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Nettoie et déduplique les noms de colonnes des fichiers CICIDS.
 def normalize_columns(frame: pd.DataFrame) -> pd.DataFrame:
     """Strip CICIDS column-name spaces and harmonize duplicate feature names."""
 
@@ -69,6 +72,7 @@ def normalize_columns(frame: pd.DataFrame) -> pd.DataFrame:
     return frame
 
 
+# Lit un fichier CICIDS par chunks et conserve seulement les lignes exploitables.
 def read_one_file(path: Path, chunksize: int, max_rows: int | None) -> pd.DataFrame:
     """Read one CICIDS CSV robustly.
 
@@ -114,6 +118,7 @@ def read_one_file(path: Path, chunksize: int, max_rows: int | None) -> pd.DataFr
     return frame
 
 
+# Convertit les features en valeurs numériques et remplace NaN/infini.
 def clean_features(frame: pd.DataFrame) -> pd.DataFrame:
     """Keep FlowTransformer-compatible fields and replace invalid numerics."""
 
@@ -127,6 +132,7 @@ def clean_features(frame: pd.DataFrame) -> pd.DataFrame:
     return frame
 
 
+# Regroupe les labels détaillés CICIDS en grandes familles d'attaques.
 def label_family(label: str) -> str:
     label = str(label)
     if label == "BENIGN":
@@ -148,10 +154,12 @@ def label_family(label: str) -> str:
     return "Other"
 
 
+# Associe les fichiers lundi-mercredi au train et jeudi-vendredi au test.
 def split_name(path: Path) -> str:
     return "train" if path.name.startswith(TRAIN_PREFIXES) else "test"
 
 
+# Résume la distribution temporelle et les classes d'un split.
 def distribution(frame: pd.DataFrame) -> dict[str, object]:
     labels = frame["Label"].value_counts().to_dict()
     families = frame["attack_family"].value_counts().to_dict()
@@ -164,6 +172,7 @@ def distribution(frame: pd.DataFrame) -> dict[str, object]:
     }
 
 
+# Prépare le dataset temporel complet et vérifie que train précède test.
 def main() -> None:
     args = parse_args()
     input_dir = Path(args.input_dir)

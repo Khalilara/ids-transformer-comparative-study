@@ -9,6 +9,7 @@ VARIANTS = ["w1", "w8", "w8_shuffled"]
 SEEDS = [42, 43, 44, 45, 46]
 
 
+# Execute les variantes FlowTransformer sur NF-CSE-CIC-IDS2018-v2 puis agrege les resultats.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lance les runs FlowTransformer du chapitre 4.")
     parser.add_argument("--data", required=True)

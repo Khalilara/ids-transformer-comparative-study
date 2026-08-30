@@ -31,6 +31,7 @@ from implementations.transformers.basic_transformers import BasicTransformer
 VARIANTS = ["w1", "w8", "w8_shuffled"]
 
 
+# Lit les paramètres du run FlowTransformer sur NF-CSE-CIC-IDS2018-v2.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="FlowTransformer sur NF-CSE-CIC-IDS2018-v2 prepare pour le chapitre 4."
@@ -47,6 +48,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Décrit à FlowTransformer quelles colonnes sont des features, le label et le split.
 def dataset_specification() -> DatasetSpecification:
     base = NamedDatasetSpecifications.unified_flow_format
     return DatasetSpecification(
@@ -58,6 +60,7 @@ def dataset_specification() -> DatasetSpecification:
     )
 
 
+# Charge le sous-ensemble NF préparé, nettoie les valeurs numériques et conserve train/test.
 def load_prepared_frame(path: str, max_rows: int | None) -> pd.DataFrame:
     frame = pd.read_csv(path)
     if "is_test" not in frame.columns:
@@ -97,6 +100,7 @@ def load_prepared_frame(path: str, max_rows: int | None) -> pd.DataFrame:
     return frame[columns]
 
 
+# Sauvegarde les courbes d'entraînement et la matrice de confusion du run NF.
 def save_figures(output: Path, train_results: pd.DataFrame, eval_results: pd.DataFrame) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     if not train_results.empty:
@@ -133,6 +137,7 @@ def save_figures(output: Path, train_results: pd.DataFrame, eval_results: pd.Dat
     plt.close(fig)
 
 
+# Orchestration d'un run NF : variante W, construction FlowTransformer, entraînement et exports.
 def main() -> None:
     args = parse_args()
     random.seed(args.seed)

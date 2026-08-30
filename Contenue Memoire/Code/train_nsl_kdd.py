@@ -56,6 +56,7 @@ FEATURE_COLUMNS = [
 CATEGORICAL_COLUMNS = ["protocol_type", "service", "flag"]
 
 
+# Lit les paramètres de lancement : fichiers, seed, epochs et options SAE/sampling.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Reproduction binaire Liu-Wu sur le split officiel NSL-KDD."
@@ -76,6 +77,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Fixe l'aléatoire Python, NumPy et PyTorch pour rendre une exécution répétable.
 def set_seed(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)
@@ -86,6 +88,7 @@ def set_seed(seed: int) -> None:
     torch.backends.cudnn.benchmark = False
 
 
+# Charge NSL-KDD avec ou sans en-têtes et normalise le nom de la colonne label.
 def load_nsl_kdd(path: str) -> pd.DataFrame:
     first_line = Path(path).read_text(encoding="utf-8", errors="ignore").splitlines()[0]
     has_header = first_line.lower().startswith("duration,")
@@ -106,18 +109,22 @@ def load_nsl_kdd(path: str) -> pd.DataFrame:
     return df
 
 
+# Convertit les labels NSL-KDD en binaire : 0 pour normal, 1 pour attaque.
 def binary_labels(labels: pd.Series) -> np.ndarray:
     cleaned = labels.astype(str).str.rstrip(".")
     return (cleaned != "normal").astype(np.int64).to_numpy()
 
 
+# Prépare les features : normalisation min-max et encodage one-hot des variables catégorielles.
 class MinMaxOneHotPreprocessor:
+    # Initialise les colonnes numériques/catégorielles et les statistiques apprises au fit.
     def __init__(self) -> None:
         self.numeric_columns = [c for c in FEATURE_COLUMNS if c not in CATEGORICAL_COLUMNS]
         self.mins: pd.Series | None = None
         self.ranges: pd.Series | None = None
         self.dummy_columns: List[str] = []
 
+    # Apprend les min/max et les colonnes one-hot uniquement sur l'entraînement.
     def fit(self, frame: pd.DataFrame) -> "MinMaxOneHotPreprocessor":
         numeric = frame[self.numeric_columns]
         self.mins = numeric.min()
@@ -127,6 +134,7 @@ class MinMaxOneHotPreprocessor:
         ).columns.tolist()
         return self
 
+    # Applique le même prétraitement aux données train, validation ou test.
     def transform(self, frame: pd.DataFrame) -> np.ndarray:
         if self.mins is None or self.ranges is None:
             raise RuntimeError("Le preprocesseur doit etre ajuste avant transform().")
@@ -137,7 +145,9 @@ class MinMaxOneHotPreprocessor:
         return pd.concat([numeric, dummies], axis=1).to_numpy(dtype=np.float32)
 
 
+# Réduit la dimension des features en apprenant à reconstruire l'entrée.
 class StackedAutoEncoder(nn.Module):
+    # Définit un encodeur compact et un décodeur de reconstruction.
     def __init__(self, input_dim: int, latent_dim: int):
         super().__init__()
         intermediate = max(latent_dim * 2, latent_dim)
@@ -153,21 +163,26 @@ class StackedAutoEncoder(nn.Module):
             nn.Linear(intermediate, input_dim),
         )
 
+    # Retourne la reconstruction utilisée pour entraîner le SAE.
     def forward(self, values: torch.Tensor) -> torch.Tensor:
         return self.decoder(self.encoder(values))
 
 
+# Donne plus de poids aux exemples difficiles pour limiter l'effet du déséquilibre.
 class FocalLoss(nn.Module):
+    # Stocke le paramètre gamma qui règle l'accent mis sur les exemples difficiles.
     def __init__(self, gamma: float = 2.0):
         super().__init__()
         self.gamma = gamma
 
+    # Calcule la focal loss à partir des logits du modèle et des vraies classes.
     def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
         cross_entropy = nn.functional.cross_entropy(logits, targets, reduction="none")
         probability = torch.exp(-cross_entropy)
         return (((1 - probability) ** self.gamma) * cross_entropy).mean()
 
 
+# Entraîne le SAE sur les features prétraitées et suit la perte de reconstruction.
 def fit_sae(
     train: np.ndarray,
     validation: np.ndarray,
@@ -208,6 +223,7 @@ def fit_sae(
     return model, history
 
 
+# Remplace les features initiales par leur représentation latente apprise par le SAE.
 def encode(model: StackedAutoEncoder, values: np.ndarray, device: torch.device) -> np.ndarray:
     model.eval()
     batches = []
@@ -218,6 +234,7 @@ def encode(model: StackedAutoEncoder, values: np.ndarray, device: torch.device) 
     return np.concatenate(batches).astype(np.float32)
 
 
+# Rééquilibre seulement l'entraînement avec ENN puis Borderline-SMOTE.
 def resample_training(
     values: np.ndarray, labels: np.ndarray, seed: int
 ) -> Tuple[np.ndarray, np.ndarray]:
@@ -235,6 +252,7 @@ def resample_training(
     return values.astype(np.float32), labels.astype(np.int64)
 
 
+# Calcule les métriques utiles pour lire le compromis détection/fausses alertes.
 def metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float]:
     matrix = confusion_matrix(y_true, y_pred, labels=[0, 1])
     tn, fp, fn, tp = matrix.ravel()
@@ -249,6 +267,7 @@ def metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float]:
     }
 
 
+# Lance l'inférence par batch et renvoie les vrais labels et les prédictions.
 def predict(
     model: nn.Module, loader: DataLoader, device: torch.device
 ) -> Tuple[np.ndarray, np.ndarray]:
@@ -262,6 +281,7 @@ def predict(
     return np.concatenate(labels), np.concatenate(predictions)
 
 
+# Génère les courbes, la matrice de confusion et le résumé graphique du test.
 def save_plots(
     output: Path,
     history: pd.DataFrame,
@@ -308,6 +328,7 @@ def save_plots(
     plt.close(fig)
 
 
+# Orchestration complète : données, preprocessing, SAE, sampling, entraînement et exports.
 def main() -> None:
     args = parse_args()
     set_seed(args.seed)

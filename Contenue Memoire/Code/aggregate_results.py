@@ -21,6 +21,7 @@ METRICS = [
 ]
 
 
+# Agrege les sorties des 5 graines et produit les tableaux/figures de synthese.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Agrege les executions du chapitre 2.")
     parser.add_argument("--input", default="results/chapter2")

@@ -54,6 +54,7 @@ CATEGORICAL_COLUMNS = {
 }
 
 
+# Recupere les chemins, la variante et les hyperparametres d'un run CICIDS.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="One CICIDS-2017 FlowTransformer run.")
     parser.add_argument("--train", required=True)
@@ -70,6 +71,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Limite le nombre de lignes pour les tests rapides en gardant la repartition des labels.
 def stratified_cap(frame: pd.DataFrame, max_rows: int | None, seed: int) -> pd.DataFrame:
     """Reduce a split for smoke tests while keeping attack labels when possible."""
 
@@ -93,6 +95,7 @@ def load_split(
     max_test: int | None,
     seed: int,
 ) -> pd.DataFrame:
+# Charge train/test, ajoute le marqueur de split et trie les flows par date.
     train = pd.read_csv(train_path, low_memory=False)
     test = pd.read_csv(test_path, low_memory=False)
     train = stratified_cap(train, max_train, seed)
@@ -107,6 +110,7 @@ def load_split(
     return frame.reset_index(drop=True)
 
 
+# Decrit au framework quelles colonnes sont des features, des categories et le label.
 def dataset_specification(frame: pd.DataFrame) -> DatasetSpecification:
     feature_columns = [
         column
@@ -123,6 +127,7 @@ def dataset_specification(frame: pd.DataFrame) -> DatasetSpecification:
     )
 
 
+# Convertit les fenetres en entrees separees par feature, format attendu par FlowTransformer.
 def samplewise_to_featurewise(framework: FlowTransformer, windows: list[pd.DataFrame]) -> list[np.ndarray]:
     feature_columns_map: dict[str, str | list[str]] = {}
     sequence_length = len(windows[0])
@@ -153,6 +158,7 @@ def predict_eval(
     original_frame: pd.DataFrame,
     seed: int,
 ) -> pd.DataFrame:
+# Reconstruit les fenetres de test pour produire scores, predictions et metadonnees.
     """Rebuild evaluation windows to compute per-family recalls."""
 
     rng = np.random.RandomState(seed)
@@ -180,6 +186,7 @@ def predict_eval(
     return metadata
 
 
+# Calcule les indicateurs binaires principaux a partir des predictions attaque/benin.
 def compute_metrics(predictions: pd.DataFrame) -> dict[str, float | int]:
     y_true = predictions["y_true_attack"].astype(bool).to_numpy()
     y_pred = predictions["y_pred_attack"].astype(bool).to_numpy()
@@ -204,6 +211,7 @@ def compute_metrics(predictions: pd.DataFrame) -> dict[str, float | int]:
     }
 
 
+# Mesure le rappel par famille d'attaque pour voir quelles attaques sont detectees.
 def family_metrics(predictions: pd.DataFrame) -> pd.DataFrame:
     rows: list[dict[str, object]] = []
     attacks = predictions[predictions["Label"] != "BENIGN"]
@@ -220,6 +228,7 @@ def family_metrics(predictions: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("attack_family")
 
 
+# Sauvegarde la matrice de confusion du run courant.
 def save_run_figures(output: Path, metrics: dict[str, float | int]) -> None:
     matrix = np.array([[metrics["TN"], metrics["FP"]], [metrics["FN"], metrics["TP"]]])
     fig, axis = plt.subplots(figsize=(5, 4))
@@ -238,6 +247,7 @@ def save_run_figures(output: Path, metrics: dict[str, float | int]) -> None:
     plt.close(fig)
 
 
+# Execute toute l'experience CICIDS: donnees, modele, entrainement, evaluation, exports.
 def main() -> None:
     args = parse_args()
     random.seed(args.seed)

@@ -8,6 +8,7 @@ DEFAULT_VARIANTS = ["full", "no_sae", "no_sampling", "transformer_only"]
 DEFAULT_SEEDS = [42, 43, 44, 45, 46]
 
 
+# Lit les options communes pour lancer toutes les variantes deux etapes.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Lance toutes les experiences deux etapes Liu-Wu puis agrege les resultats."
@@ -35,6 +36,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Orchestre les runs variante/graine, journalise chaque execution puis lance l'agregation.
 def main() -> None:
     args = parse_args()
     output = Path(args.output)

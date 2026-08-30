@@ -21,6 +21,7 @@ METRICS = [
 ]
 
 
+# Consolide les runs NF-CSE-CIC-IDS2018-v2 et regenere les figures du chapitre 4.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Agrege les resultats du chapitre 4.")
     parser.add_argument("--input", default="results/chapter4_pilot")
@@ -94,7 +95,8 @@ def main() -> None:
         image = axis.imshow(matrix, cmap="Blues")
         for row in range(2):
             for column in range(2):
-                axis.text(column, row, f"{matrix[row, column]:,}", ha="center", va="center")
+                color = "#0B1F4D" if (row == 0 and column == 1) or (row == 1 and column == 0) else "white"
+                axis.text(column, row, f"{matrix[row, column]:,}", ha="center", va="center", color=color, fontweight="bold")
         axis.set_xticks([0, 1], ["Benin", "Attaque"])
         axis.set_yticks([0, 1], ["Benin", "Attaque"])
         axis.set_xlabel("Prediction")

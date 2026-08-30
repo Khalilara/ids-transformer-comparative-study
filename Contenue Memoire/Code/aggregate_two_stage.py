@@ -22,6 +22,7 @@ METRICS = [
 FAMILY_NAMES = ["Normal", "DoS", "Probe", "R2L", "U2R"]
 
 
+# Regroupe les variantes deux etapes, calcule les moyennes et genere les matrices cumulees.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Agrege les experiences deux etapes du chapitre 2.")
     parser.add_argument("--input", default="results/chapter2_two_stage")

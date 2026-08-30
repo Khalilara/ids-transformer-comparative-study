@@ -19,6 +19,7 @@ COLUMNS = [
 ]
 
 
+# Ajoute les en-tetes NSL-KDD et cree la cible binaire exploitee par les scripts.
 def convert(source: Path, destination: Path) -> None:
     frame = pd.read_csv(source, header=None)
     if frame.shape[1] == len(COLUMNS) + 1:
@@ -32,6 +33,7 @@ def convert(source: Path, destination: Path) -> None:
     print(f"{destination}: {len(frame)} lignes")
 
 
+# Prepare les fichiers train/test NSL-KDD avec colonnes nommees.
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
     datasets = root / "Contenue Memoire" / "Datasets"

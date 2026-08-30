@@ -44,6 +44,7 @@ NSL_ATTACK_FAMILY = {
 }
 
 
+# Lit le mode d'analyse et les chemins vers les resultats deja entraines.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Analyse le gain du contexte FlowTransformer par famille d'attaque."
@@ -59,6 +60,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Regroupe les labels NSL-KDD detailles dans les grandes familles d'attaque.
 def nsl_family(label: str) -> str:
     clean = str(label).strip().rstrip(".")
     if clean == "normal":
@@ -66,6 +68,7 @@ def nsl_family(label: str) -> str:
     return NSL_ATTACK_FAMILY.get(clean, "Other")
 
 
+# Regroupe les labels NF-CSE-CIC-IDS2018-v2 dans des familles lisibles.
 def nf_family(label: str) -> str:
     clean = str(label).strip()
     low = clean.lower()
@@ -86,6 +89,7 @@ def nf_family(label: str) -> str:
     return clean
 
 
+# Recharge NSL-KDD avec son split officiel et la famille associee a chaque ligne.
 def load_nsl(train_path: str, test_path: str) -> tuple[pd.DataFrame, pd.Series]:
     train = pd.read_csv(train_path).drop(columns=["class_binary"], errors="ignore")
     test = pd.read_csv(test_path).drop(columns=["class_binary"], errors="ignore")
@@ -96,6 +100,7 @@ def load_nsl(train_path: str, test_path: str) -> tuple[pd.DataFrame, pd.Series]:
     return dataset, families
 
 
+# Reutilise la specification Unified Flow Format adaptee au champ de split local.
 def nf_specification() -> DatasetSpecification:
     base = NamedDatasetSpecifications.unified_flow_format
     return DatasetSpecification(
@@ -107,6 +112,7 @@ def nf_specification() -> DatasetSpecification:
     )
 
 
+# Charge le dataset NF prepare, nettoie les valeurs numeriques et extrait les familles.
 def load_nf(path: str, max_rows: int | None) -> tuple[pd.DataFrame, pd.Series]:
     frame = pd.read_csv(path)
     if max_rows and max_rows < len(frame):
@@ -140,6 +146,7 @@ def load_nf(path: str, max_rows: int | None) -> tuple[pd.DataFrame, pd.Series]:
     return frame, families
 
 
+# Reconstruit le meme FlowTransformer que pendant l'entrainement pour recharger ses poids.
 def build_framework(seed: int, window_size: int, ordered: bool) -> FlowTransformer:
     random.seed(seed)
     np.random.seed(seed)
@@ -161,6 +168,7 @@ def build_framework(seed: int, window_size: int, ordered: bool) -> FlowTransform
     )
 
 
+# Reconstruit les fenetres de test puis les convertit dans le format multi-entrees du modele.
 def featurewise_eval_inputs(framework: FlowTransformer, indices: np.ndarray, ordered: bool) -> list[np.ndarray]:
     train_indices = np.argwhere(framework.training_mask).reshape(-1)
     windows = []
@@ -196,6 +204,7 @@ def featurewise_eval_inputs(framework: FlowTransformer, indices: np.ndarray, ord
     return featurewise
 
 
+# Calcule rappel, precision et F1 pour chaque famille, variante et graine.
 def compute_family_metrics(frame: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for (variant, seed, family), group in frame.groupby(["variant", "seed", "family"]):
@@ -221,6 +230,7 @@ def compute_family_metrics(frame: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# Trace le gain de rappel obtenu par le contexte ordonne W=8 face a W=1.
 def save_gain_plot(summary: pd.DataFrame, output: Path, name: str, title: str) -> None:
     means = summary.pivot(index="family", columns="variant", values="recall_mean")
     if "w1" not in means.columns or "w8" not in means.columns:
@@ -238,6 +248,7 @@ def save_gain_plot(summary: pd.DataFrame, output: Path, name: str, title: str) -
     plt.close(fig)
 
 
+# Compare les rappels moyens par famille pour les trois variantes de contexte.
 def save_recall_plot(summary: pd.DataFrame, output: Path, name: str, title: str) -> None:
     families = list(summary["family"].drop_duplicates())
     x = np.arange(len(families))
@@ -249,8 +260,6 @@ def save_recall_plot(summary: pd.DataFrame, output: Path, name: str, title: str)
             x + offset,
             subset["recall_mean"],
             width=width,
-            yerr=subset["recall_std"].fillna(0),
-            capsize=3,
             label=LABELS[variant],
         )
     axis.set_xticks(x, families, rotation=20, ha="right")
@@ -264,6 +273,7 @@ def save_recall_plot(summary: pd.DataFrame, output: Path, name: str, title: str)
     plt.close(fig)
 
 
+# Pilote l'analyse famille par famille et exporte predictions, metriques et figures.
 def main() -> None:
     args = parse_args()
     results_root = Path(args.results)

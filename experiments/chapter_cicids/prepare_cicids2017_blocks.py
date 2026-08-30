@@ -19,6 +19,7 @@ import pandas as pd
 META_COLUMNS = {"Timestamp", "Label", "attack_family", "source_file", "is_test"}
 
 
+# Lit les paramètres de création des blocs temporels continus.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Create continuous CICIDS-2017 temporal blocks.")
     parser.add_argument("--train", required=True, help="Prepared full train.csv.")
@@ -41,6 +42,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# Charge un split CICIDS préparé et le retrie par timestamp.
 def load_frame(path: str) -> pd.DataFrame:
     frame = pd.read_csv(path, low_memory=False)
     if not {"Timestamp", "Label", "attack_family", "is_test"}.issubset(frame.columns):
@@ -50,6 +52,7 @@ def load_frame(path: str) -> pd.DataFrame:
     return frame.sort_values("Timestamp", kind="mergesort").reset_index(drop=True)
 
 
+# Sélectionne des centres déterministes dans les périodes d'une famille d'attaque.
 def pick_family_centres(indices: list[int], n_centres: int) -> list[int]:
     """Pick deterministic positions inside one attack family."""
 
@@ -63,6 +66,7 @@ def pick_family_centres(indices: list[int], n_centres: int) -> list[int]:
     return [indices[position] for position in positions]
 
 
+# Fusionne les intervalles qui se chevauchent pour éviter les doublons.
 def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
     if not intervals:
         return []
@@ -77,10 +81,12 @@ def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
     return merged
 
 
+# Calcule le nombre de lignes couvertes par un intervalle.
 def interval_size(interval: tuple[int, int]) -> int:
     return interval[1] - interval[0] + 1
 
 
+# Réduit les intervalles si le nombre de lignes dépasse la cible.
 def trim_intervals(
     intervals: list[tuple[int, int]],
     centres: list[int],
@@ -108,6 +114,7 @@ def trim_intervals(
     return best
 
 
+# Extrait des blocs continus autour des attaques pour préserver le voisinage temporel.
 def select_blocks(
     frame: pd.DataFrame,
     target_rows: int,
@@ -154,6 +161,7 @@ def select_blocks(
     return subset, stats
 
 
+# Résume les lignes, dates et familles présentes dans un dataframe.
 def distribution(frame: pd.DataFrame) -> dict[str, object]:
     return {
         "rows": int(len(frame)),
@@ -164,11 +172,13 @@ def distribution(frame: pd.DataFrame) -> dict[str, object]:
     }
 
 
+# Écrit un split en gardant la colonne is_test en dernière position.
 def write_split(frame: pd.DataFrame, path: Path) -> None:
     columns = [column for column in frame.columns if column != "is_test"] + ["is_test"]
     frame[columns].to_csv(path, index=False)
 
 
+# Construit les blocs train/test, vérifie l'absence de chevauchement et exporte.
 def main() -> None:
     args = parse_args()
     output_dir = Path(args.output_dir)
